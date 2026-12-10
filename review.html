@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前端面试复习索引 · 陈仪明</title>
+<script>
+  (function(){
+    try{
+      var t=localStorage.getItem('doc-theme');
+      if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --paper:#F7F6F2;
+    --card:#FFFFFF;
+    --ink:#191B20;
+    --ink-2:#3D4149;
+    --muted:#767B84;
+    --line:#E3E0D8;
+    --line-2:#EFEDE6;
+    --accent:#A8352A;
+    --accent-soft:#F4E7E4;
+    --ok:#2F6B4F;
+    --radius:10px;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .shell{display:flex;align-items:flex-start;max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ============ 侧栏 ============ */
+  .side{
+    position:sticky;top:0;
+    width:250px;flex:0 0 250px;
+    height:100vh;
+    padding:36px 26px 24px 0;
+    display:flex;flex-direction:column;
+    border-right:1px solid var(--line);
+  }
+  .brand{display:block;margin-bottom:28px}
+  .brand .t{
+    display:block;font-family:var(--serif);font-size:19px;font-weight:600;
+    letter-spacing:.02em;
+  }
+  .brand .s{display:block;margin-top:4px;font-size:12px;color:var(--muted);letter-spacing:.08em}
+  nav{display:flex;flex-direction:column;gap:1px;overflow:auto;flex:1}
+  nav a{
+    display:flex;align-items:baseline;gap:10px;
+    padding:7px 10px;border-radius:6px;
+    font-size:13.5px;color:var(--ink-2);
+    transition:background .15s,color .15s;
+  }
+  nav a .n{font-family:var(--mono);font-size:11px;color:#B4B0A6;min-width:16px}
+  nav a:hover{background:#EDEBE4}
+  nav a.on{background:var(--ink);color:#F7F6F2}
+  nav a.on .n{color:#9A958A}
+
+  .meter{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+  .meter .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted)}
+  .meter .row b{font-family:var(--mono);color:var(--ink);font-size:13px;font-weight:600}
+  .bar{height:4px;background:#E6E3DA;border-radius:4px;margin:9px 0 12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .3s}
+  .ghost{
+    width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:6px;
+    background:transparent;color:var(--muted);font-size:12px;font-family:var(--sans);
+    cursor:pointer;transition:.15s;
+  }
+  .ghost:hover{border-color:#CFC9BC;color:var(--ink-2);background:#FFF}
+
+  /* ============ 正文 ============ */
+  main{flex:1;min-width:0;padding:44px 0 120px 52px;max-width:860px}
+  .hero{margin-bottom:48px}
+  .kicker{
+    display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    color:var(--accent);margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.25;
+    margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .lede{margin:0;color:var(--ink-2);font-size:15px;max-width:60ch}
+  .lede em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%);padding:0 2px}
+
+  .toolbar{display:flex;gap:10px;align-items:center;margin-top:26px}
+  .search{
+    flex:1;display:flex;align-items:center;gap:9px;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:0 12px;height:40px;
+  }
+  .search:focus-within{border-color:#C9C3B5;box-shadow:0 0 0 3px rgba(168,53,42,.06)}
+  .search svg{flex:0 0 auto;opacity:.45}
+  .search input{
+    flex:1;border:0;outline:0;background:transparent;font-size:14px;
+    font-family:var(--sans);color:var(--ink);height:100%;
+  }
+  .search kbd{
+    font-family:var(--mono);font-size:11px;color:#A8A29A;
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+    padding:1px 5px;
+  }
+
+  section{margin-bottom:54px;scroll-margin-top:24px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .sec-no{font-family:var(--mono);font-size:12px;color:#B4B0A6;letter-spacing:.05em}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:23px;margin:0;letter-spacing:.01em}
+  .sec-head .cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:#B4B0A6}
+  .sec-note{color:var(--muted);font-size:13px;margin:14px 0 18px;max-width:66ch}
+  .sec-note b{color:var(--ink-2);font-weight:600}
+
+  h3.sub{
+    font-size:12px;font-family:var(--mono);letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;margin:26px 0 10px;font-weight:500;
+  }
+
+  /* 知识条目 */
+  .items{display:flex;flex-direction:column;gap:1px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .item{
+    display:flex;gap:11px;align-items:flex-start;
+    padding:11px 14px;cursor:pointer;
+    border-bottom:1px solid var(--line-2);
+    transition:background .12s;
+  }
+  .item:last-child{border-bottom:0}
+  .item:hover{background:#FBFAF6}
+  .item input{
+    appearance:none;-webkit-appearance:none;
+    flex:0 0 auto;width:15px;height:15px;margin:4px 0 0;
+    border:1px solid #C9C4B7;border-radius:4px;background:#FFF;
+    cursor:pointer;position:relative;transition:.15s;
+  }
+  .item input:checked{background:var(--ok);border-color:var(--ok)}
+  .item input:checked::after{
+    content:"";position:absolute;left:4px;top:1px;
+    width:4px;height:8px;border:solid #FFF;border-width:0 1.6px 1.6px 0;
+    transform:rotate(40deg);
+  }
+  .item .txt{flex:1;min-width:0;font-size:14px;color:var(--ink-2)}
+  .item .txt b{color:var(--ink);font-weight:600}
+  .item input:checked ~ .txt{color:#A8A29A;text-decoration:line-through;text-decoration-color:#D5D0C4}
+  .item .txt code{
+    font-family:var(--mono);font-size:.88em;color:var(--accent);
+    background:transparent;padding:0 1px;
+  }
+  .pin{
+    flex:0 0 auto;font-style:normal;font-size:10.5px;letter-spacing:.04em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:1px 6px;border-radius:3px;margin-top:3px;
+  }
+
+  /* 文档链接 */
+  .docs{display:flex;flex-direction:column;gap:6px}
+  .doc{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;transition:.15s;
+  }
+  .doc:hover{border-color:#CFC9BC;transform:translateX(2px)}
+  .doc .dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+  .doc .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .doc .name{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .doc .desc{font-size:12px;color:var(--muted)}
+  .doc .go{flex:0 0 auto;font-size:13px;color:#B4AFA3}
+  .doc:hover .go{color:var(--accent)}
+
+  /* 流程时间线 */
+  .flow{display:flex;flex-direction:column;gap:0;margin-top:8px}
+  .step{display:flex;gap:18px;padding:0 0 22px}
+  .step .rail{flex:0 0 auto;width:26px;display:flex;flex-direction:column;align-items:center}
+  .step .node{
+    width:26px;height:26px;border-radius:50%;border:1px solid #CFC9BC;background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px;color:var(--ink-2);
+  }
+  .step .line{flex:1;width:1px;background:var(--line);margin-top:6px}
+  .step:last-child .line{display:none}
+  .step .box{flex:1;min-width:0;padding-top:2px}
+  .step .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .step .hd b{font-size:15px;font-weight:600}
+  .step .hd .tag{
+    font-family:var(--mono);font-size:10.5px;color:var(--muted);
+    border:1px solid var(--line);border-radius:3px;padding:0 5px;
+  }
+  .step p{margin:5px 0 0;font-size:13.5px;color:var(--ink-2)}
+  .step .judge{margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .step .judge b{color:var(--accent);font-weight:600}
+
+  /* 题库 */
+  .qa{display:flex;flex-direction:column;gap:8px}
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:12px 15px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+  }
+  .q .num{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:#B4B0A6;margin-top:3px}
+  .q .t{flex:1;min-width:0;font-size:14px;color:var(--ink-2)}
+  .q .t b{color:var(--ink);font-weight:600}
+  .q input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:15px;height:15px;margin:4px 0 0;
+    border:1px solid #C9C4B7;border-radius:50%;background:#FFF;cursor:pointer;position:relative;
+  }
+  .q input:checked{background:var(--ok);border-color:var(--ok)}
+  .q input:checked::after{
+    content:"";position:absolute;left:4px;top:1.5px;width:4px;height:7px;
+    border:solid #FFF;border-width:0 1.5px 1.5px 0;transform:rotate(40deg);
+  }
+  .q input:checked ~ .t{color:#A8A29A}
+
+  .callout{
+    background:#FBFAF6;border:1px solid var(--line);border-left:2px solid var(--accent);
+    border-radius:0 8px 8px 0;padding:14px 16px;margin-top:18px;
+  }
+  .callout span{display:block;font-size:13px;color:var(--ink-2)}
+  .callout span + span{margin-top:6px}
+  .callout b{color:var(--ink);font-weight:600}
+
+  .empty{display:none;padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  footer span{display:block}
+
+  @media (max-width:900px){
+    .shell{flex-direction:column;padding:0 18px}
+    .side{
+      position:sticky;top:0;z-index:20;width:100%;flex:none;height:auto;
+      background:rgba(247,246,242,.94);backdrop-filter:blur(8px);
+      border-right:0;border-bottom:1px solid var(--line);
+      padding:12px 0;flex-direction:row;align-items:center;gap:14px;
+    }
+    .brand{margin:0;flex:0 0 auto}
+    .brand .s{display:none}
+    .brand .t{font-size:15px}
+    nav{flex-direction:row;overflow-x:auto;gap:2px;flex:1;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav a{white-space:nowrap;padding:5px 9px;font-size:12.5px}
+    nav a .n{display:none}
+    .meter{display:none}
+    main{padding:28px 0 80px;max-width:none}
+    h1{font-size:28px}
+    .sec-head h2{font-size:20px}
+    .items .item .txt{font-size:13.5px}
+  }
+  /* ============ 主题按钮 ============ */
+  .theme-btn{
+    flex:0 0 auto;margin-left:8px;width:26px;height:26px;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:50%;background:var(--card);
+    color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .theme-btn:hover{border-color:#CFC9BC;color:var(--ink)}
+  .theme-btn svg{width:14px;height:14px;display:block}
+  .theme-btn .i-sun{display:none}
+  html[data-theme="dark"] .theme-btn .i-sun{display:block}
+  html[data-theme="dark"] .theme-btn .i-moon{display:none}
+
+  /* ============ 暗色 ============ */
+  html[data-theme="dark"]{
+    --paper:#131417; --card:#1B1C21; --ink:#EDEAE4; --ink-2:#C4C0B8;
+    --muted:#8C877E; --line:#2C2E35; --line-2:#24262C;
+    --accent:#E2796B; --accent-soft:#38251F; --ok:#6FB491;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"] nav a .n{color:#6E6961}
+  html[data-theme="dark"] nav a:hover{background:#22242A}
+  html[data-theme="dark"] nav a.on{background:#2B2E36;color:#F2EFE9}
+  html[data-theme="dark"] nav a.on .n{color:#9E998F}
+  html[data-theme="dark"] .theme-btn:hover{border-color:#3E4149}
+  html[data-theme="dark"] .bar{background:#26282E}
+  html[data-theme="dark"] .ghost:hover{background:#22242A;border-color:#3A3D45}
+  html[data-theme="dark"] .search:focus-within{border-color:#3E4149;box-shadow:0 0 0 3px rgba(226,121,107,.12)}
+  html[data-theme="dark"] .search kbd{color:#8C877E}
+  html[data-theme="dark"] .sec-no,html[data-theme="dark"] .sec-head .cnt{color:#6E6961}
+  html[data-theme="dark"] .item:hover{background:#22242A}
+  html[data-theme="dark"] .item input,html[data-theme="dark"] .q input{background:#1B1C21;border-color:#42454D}
+  html[data-theme="dark"] .item input:checked,html[data-theme="dark"] .q input:checked{background:var(--ok);border-color:var(--ok)}
+  html[data-theme="dark"] .item input:checked::after,html[data-theme="dark"] .q input:checked::after{border-color:#F2EFE9}
+  html[data-theme="dark"] .item input:checked ~ .txt{color:#7C776E;text-decoration-color:#3A3D45}
+  html[data-theme="dark"] .doc:hover{border-color:#3E4149}
+  html[data-theme="dark"] .doc .go{color:#6E6961}
+  html[data-theme="dark"] .step .node{border-color:#3E4149}
+  html[data-theme="dark"] .q .num{color:#6E6961}
+  html[data-theme="dark"] .q input:checked ~ .t{color:#7C776E}
+  html[data-theme="dark"] .callout{background:#1B1C21}
+  @media (max-width:900px){ html[data-theme="dark"] .side{background:rgba(19,20,23,.94)} }
+  @media print{
+    .side,.toolbar{display:none}
+    body{background:#FFF}
+    html[data-theme="dark"]{--paper:#F7F6F2;--card:#FFF;--ink:#191B20;--ink-2:#3D4149;--muted:#767B84;--line:#E3E0D8;--line-2:#EFEDE6;--accent:#A8352A;--accent-soft:#F4E7E4;--ok:#2F6B4F}
+    html[data-theme="dark"] .callout{background:#FBFAF6}
+    html[data-theme="dark"] .item input,html[data-theme="dark"] .q input{background:#FFF;border-color:#C9C4B7}
+    html[data-theme="dark"] .item input:checked::after,html[data-theme="dark"] .q input:checked::after{border-color:#FFF}
+    main{padding:0;max-width:none}
+    .item,.doc,.q{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div class="brand">
+      <span class="t">面试复习索引</span>
+      <span class="s">陈仪明 · 前端开发</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" title="切换夜间模式">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 12H2.2M21.8 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+    </button>
+    <nav id="nav">
+      <a href="#flow"><span class="n">00</span><span>流程与节奏</span></a>
+      <a href="#js"><span class="n">01</span><span>JavaScript</span></a>
+      <a href="#ts"><span class="n">02</span><span>TypeScript</span></a>
+      <a href="#react"><span class="n">03</span><span>React / Next</span></a>
+      <a href="#rn"><span class="n">04</span><span>React Native</span></a>
+      <a href="#harmony"><span class="n">05</span><span>HarmonyOS</span></a>
+      <a href="#eng"><span class="n">06</span><span>工程化</span></a>
+      <a href="#project"><span class="n">07</span><span>项目题库</span></a>
+      <a href="#hr"><span class="n">08</span><span>HR 面</span></a>
+    </nav>
+    <div class="meter">
+      <div class="row"><span>复习进度</span><b id="prog-text">0 / 0</b></div>
+      <div class="bar"><i id="prog-bar"></i></div>
+      <button class="ghost" id="reset">重置全部勾选</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <span class="kicker">INTERVIEW REVIEW INDEX</span>
+      <h1>前端面试复习索引</h1>
+      <p class="lede">
+        91 条知识点，每条都配了一篇官方文档的<em>本地正文</em>：点开就是全文，断网也能读，
+        原始地址留在悬停提示里。勾选进度存在本机浏览器，关掉再开还在。
+      </p>
+      <div class="toolbar">
+        <div class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#191B20" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="搜知识点，比如 闭包 / 混合栈 / 设计令牌" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ 00 流程 ============ -->
+    <section id="flow">
+      <div class="sec-head">
+        <span class="sec-no">00</span>
+        <h2>流程与节奏</h2>
+        <span class="cnt">4 轮</span>
+      </div>
+      <p class="sec-note">大多数中大型公司的前端岗是这条线，社团型小厂会压缩成两轮。<b>一面看基础真不真，二面看解决问题深不深</b>，其余环节是匹配度确认。</p>
+
+      <div class="flow">
+        <div class="step">
+          <div class="rail"><div class="node">1</div><div class="line"></div></div>
+          <div class="box">
+            <div class="hd"><b>简历初筛 / 笔试</b><span class="tag">60–90 MIN · 部分免</span></div>
+            <p>选择题考 JS、CSS 基础，2–3 道编程（算法或手写 API），1 道场景题。</p>
+            <div class="judge">考察点：<b>能不能写对，而不是能不能背</b></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><div class="node">2</div><div class="line"></div></div>
+          <div class="box">
+            <div class="hd"><b>技术一面</b><span class="tag">60 MIN</span></div>
+            <p>自我介绍 3 分钟 → JS/TS/CSS 基础问答 → 框架原理 → 挑一个项目浅挖 → 手写 1–2 题 → 反问。</p>
+            <div class="judge">考察点：<b>项目是不是你真做的</b>（会追问细节和数字）</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><div class="node">3</div><div class="line"></div></div>
+          <div class="box">
+            <div class="hd"><b>技术二面 / 交叉面</b><span class="tag">60–90 MIN</span></div>
+            <p>1–2 个核心项目全链路拆解，场景设计题（“让你做 XX 系统怎么设计”），架构取舍，可能有白板编码。</p>
+            <div class="judge">考察点：<b>决策背后的权衡</b>，答“我们就是这么做的”容易被追穿</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><div class="node">4</div><div class="line"></div></div>
+          <div class="box">
+            <div class="hd"><b>HR / 终面</b><span class="tag">30 MIN</span></div>
+            <p>离职原因、职业规划、薪资预期、稳定性、团队匹配。</p>
+            <div class="judge">考察点：<b>动机是否自洽</b>，技术再好也栽在这一步的人不少</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span><b>复习顺序建议：</b>先基础（能立刻捡回来，占比最高）→ 再项目（决定上限）→ 最后跨端专项。别反过来。</span>
+        <span><b>时长够用就行：</b>你是有经验的，全量复习两周是浪费；卡表做完三轮即可。</span>
+      </div>
+    </section>
+
+    <!-- ============ 01 JS ============ -->
+    <section id="js">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2>JavaScript</h2>
+        <span class="cnt">14 项</span>
+      </div>
+      <p class="sec-note">一面的主战场。目标不是背定义，是<strong>能用一句话说清机制</strong>，并接得住“为什么”和“如果换一种写法呢”。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>执行模型</b>：调用栈、任务队列、微任务检查点，什么时候真正让出主线程</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>事件循环</b>：宏任务与微任务边界，一次 tick 内微任务清空后才渲染；async/await 展开成 Promise 后落在哪一段</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>原型与继承</b>：prototype / __proto__ / constructor 三者关系，new 的四步，class 只是语法糖的程度</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>this 绑定</b>：new &gt; 显式 bind/call &gt; 隐式调用 &gt; 默认；箭头函数没有自己的 this，也没有 arguments</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>闭包与作用域</b>：变量驻留原因、循环里 var/let 的差异、闭包导致的内存问题怎么释放</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Promise</b>：三态不可逆、then 返回新 Promise、错误穿透、all / allSettled / race / any 的差异与选型</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>深浅拷贝</b>：structuredClone 的边界、循环引用、Symbol 键与不可枚举属性、Date/RegExp/Map/Set 的处理</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>手写常客</b>：debounce / throttle、call &amp; apply &amp; bind、new、instanceof、Promise、发布订阅</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>模块化</b>：ESM 与 CJS 的加载时机与循环依赖表现、tree-shaking 的前提条件</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>渲染链路</b>：输入 URL 到首屏、关键渲染路径、重排与重绘触发条件、合成层与 transform</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>事件机制</b>：捕获/冒泡/委托，passive 与 preventDefault，合成事件在 React 里的差异</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>存储与缓存</b>：Cookie / localStorage / sessionStorage / IndexedDB 的容量与生命周期，HTTP 强缓存与协商缓存</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>内存</b>：常见泄漏来源（定时器、全局引用、脱离 DOM 的引用、监听未解绑）与排查手段</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>并发控制</b>：限制并发数的请求池、取消请求（AbortController）、竞态覆盖</span></label>
+      </div>
+
+      <h3 class="sub">对应文档</h3>
+      <div class="docs">
+        <a class="doc" href="index.html#mdn-javascript-guide" target="_blank" rel="noopener" title="来源：https://developer.mozilla.org/zh-CN/docs/Web/JavaScript">
+          <span class="dot"></span>
+          <span class="body"><span class="name">MDN · JavaScript 指南</span><span class="desc">原型、闭包、this、Promise、ES6+ 语法全在这棵树里</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#js-execution-model" target="_blank" rel="noopener" title="来源：https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model">
+          <span class="dot"></span>
+          <span class="body"><span class="name">MDN · JavaScript 执行模型</span><span class="desc">旧“事件循环”页已并入此页，讲栈、队列、任务与微任务的规范定义</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#promise" target="_blank" rel="noopener" title="来源：https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise">
+          <span class="dot"></span>
+          <span class="body"><span class="name">MDN · Promise</span><span class="desc">静态方法与实例方法、状态流转，手写前的规格说明书</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#structured-clone" target="_blank" rel="noopener" title="来源：https://developer.mozilla.org/zh-CN/docs/Web/API/Window/structuredClone">
+          <span class="dot"></span>
+          <span class="body"><span class="name">MDN · structuredClone</span><span class="desc">原生深拷贝能拷什么、不能拷什么，回答深拷贝必用</span></span>
+          <span class="go">读</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 02 TS ============ -->
+    <section id="ts">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>TypeScript</h2>
+        <span class="cnt">10 项</span>
+      </div>
+      <p class="sec-note">你的主力语言，面试官会拿它验证“是不是真写过类型”。重点在<b>条件类型、infer、工具类型实现</b>这三块，其余扫一眼即可。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>类型系统根基</b>：结构类型（鸭子类型）与名义类型的区别，为什么 TS 不看接口名只看形状</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>泛型</b>：extends 约束、默认类型参数、推断发生的位置，泛型为何能在调用处省略</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>条件类型与 infer</b>：T extends U ? X : Y，用 infer 提取函数参数、返回值、数组元素、Promise 内层</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>分布式条件类型</b>：裸类型参数遇到联合类型会“分发”，用 [T] 包裹可阻止分发</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>映射类型</b>：{ [K in keyof T] } 与 as 键重映射，配合 -? / readonly 修饰符</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>工具类型实现</b>：能默写 Pick / Omit / Record / Required / ReturnType / Parameters / Awaited，并说清 Omit 基于 Exclude</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>never 与联合</b>：never 是底层类型，与任何类型交叉得 never；Exclude 靠它筛掉成员</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>类型收窄</b>：typeof / instanceof / in / 字面量判别联合、类型守卫 <code>is</code>、断言函数 <code>asserts</code></span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>any / unknown / never / void / object</b> 的边界与可赋值关系，为什么新代码该用 unknown</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>工程配置</b>：strict 家族各开关、isolatedModules、verbatimModuleSyntax、paths 别名，类型检查与打包为何分离</span></label>
+      </div>
+
+      <h3 class="sub">对应文档</h3>
+      <div class="docs">
+        <a class="doc" href="index.html#ts-docs-index" target="_blank" rel="noopener" title="来源：https://www.typescriptlang.org/zh/docs/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">TypeScript 文档目录</span><span class="desc">手册总入口；中文只译了部分章节（基础、常见类型、条件类型），其余仍是英文</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#conditional-types" target="_blank" rel="noopener" title="来源：https://www.typescriptlang.org/zh/docs/handbook/2/conditional-types.html">
+          <span class="dot"></span>
+          <span class="body"><span class="name">条件类型（中文）</span><span class="desc">infer 与分布式条件类型的规则原文，这页有译文</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#utility-types" target="_blank" rel="noopener" title="来源：https://www.typescriptlang.org/docs/handbook/utility-types.html">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Utility Types（英文）</span><span class="desc">内置工具类型逐个对照；该页没有中文版</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#tsconfig-reference" target="_blank" rel="noopener" title="来源：https://www.typescriptlang.org/zh/tsconfig/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">TSConfig 参考（中文）</span><span class="desc">每个编译选项的官方说明，聊工程配置时有据可依</span></span>
+          <span class="go">读</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 03 React ============ -->
+    <section id="react">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2>React 与框架层</h2>
+        <span class="cnt">14 项</span>
+      </div>
+      <p class="sec-note">会分三层问：<b>原理</b>（Fiber / Diff / Hooks）、<b>用法</b>（并发特性、状态管理）、<b>新版本</b>（19 的 Actions 与服务端能力）。第三层是加分项，别答成背 release note。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>渲染模型</b>：render 阶段可中断、commit 阶段不可中断，为什么这样切</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Fiber</b>：链表结构（child / sibling / return）、双缓冲 current 与 workInProgress、Lane 优先级模型</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Diff</b>：只做同层比较、key 的作用、type 不同直接卸载重建，复杂度为何降到 O(n)</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Hooks 原理</b>：状态挂在 fiber.memoizedState 链表上，靠调用顺序匹配，所以不能写在条件里</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>状态与副作用</b>：批量更新、函数式更新、useEffect 的清理时机与闭包陷阱、useLayoutEffect 与 useEffect 的执行差异</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>性能 API 真相</b>：memo / useMemo / useCallback 解决的是什么，什么情况下反而没用</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>并发特性</b>：useTransition、startTransition、useDeferredValue、Suspense 的配合方式</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>React 19</b>：Actions、use()、useActionState、useOptimistic、ref 可作 prop、Context 可直接当 Provider</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>服务端渲染</b>：RSC 与客户端组件的边界、Server Actions 的序列化限制、流式渲染与 hydration</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>路由与数据</b>：Next.js App Router 的文件约定、layout 嵌套与状态保持、缓存与再验证策略</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>状态管理选型</b>：Context 的整树重渲染成本、Zustand 的选择器订阅、Redux Toolkit 的适用场景</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>数据请求</b>：React Query / SWR 的缓存键与失效策略，竞态与乐观更新怎么处理</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>边界与异常</b>：错误边界能捕什么不能捕什么、Suspense 边界、Portal 的事件冒泡</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>表单</b>：受控与非受控取舍、React 19 的 form action 与 useFormStatus</span></label>
+      </div>
+
+      <h3 class="sub">对应文档</h3>
+      <div class="docs">
+        <a class="doc" href="index.html#react-docs-home" target="_blank" rel="noopener" title="来源：https://zh-hans.react.dev/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React 官方中文文档</span><span class="desc">当前站点版本 v19.2，学习篇与 API 参考都在这里</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#react-api-reference" target="_blank" rel="noopener" title="来源：https://zh-hans.react.dev/reference/react">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React API 参考</span><span class="desc">每个 Hook 的签名、参数、注意事项，被追问细节时查这个</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#react-19-release" target="_blank" rel="noopener" title="来源：https://zh-hans.react.dev/blog/2024/12/05/react-19">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React v19 发布说明（中文）</span><span class="desc">Actions、use、RSC 等新能力的官方叙述，比二手文章准</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#react-19-upgrade" target="_blank" rel="noopener" title="来源：https://zh-hans.react.dev/blog/2024/04/25/react-19-upgrade-guide">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React 19 升级指南</span><span class="desc">破坏性变更清单，聊“你们怎么迁移”时用得上</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#nextjs-app-router" target="_blank" rel="noopener" title="来源：https://nextjs.org/docs/app">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Next.js · App Router</span><span class="desc">路由、布局、服务端与客户端组件的官方入口（英文）</span></span>
+          <span class="go">读</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 04 RN ============ -->
+    <section id="rn">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2>React Native 跨端</h2>
+        <span class="cnt">11 项</span>
+      </div>
+      <p class="sec-note">你简历里最硬的一段。面试官大概率会顺着<b>桥、混合栈、长列表</b>三条线往下挖，新架构是拉开差距的地方。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>线程模型</b>：JS 线程、原生主线程、影子线程各管什么，卡顿通常发生在哪一层</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>旧架构 Bridge</b>：异步、批量、JSON 序列化的通信方式，为什么成为性能瓶颈</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>新架构</b>：JSI 让 JS 直接持有 C++ 引用、Fabric 渲染器、TurboModules 懒加载、Codegen 生成绑定代码</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>JSBridge 实践</b>：原生模块封装流程、事件回传、双向调用与错误码约定</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>混合栈</b>：RN 页面与原生页面共存时的导航管理，栈状态同步、返回手势、页面状态与滚动位置恢复</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>长列表</b>：FlatList 的 windowSize / getItemLayout / removeClippedSubviews，FlashList 的差异</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>布局</b>：Yoga 与 Web Flex 的差异（默认 column、无 px 单位、不支持部分属性），1px 边框方案</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>动画</b>：Animated 与原生驱动、Reanimated 在 UI 线程跑动画的原理</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>包体与启动</b>：Hermes 字节码、按需加载分包、图片资源优化、首屏白屏治理</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>内存与泄漏</b>：未清理的定时器与监听、页面未卸载、大图缓存，怎么定位</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>热更新</b>：可行方案与合规、灰度与回滚、和审核政策的冲突点</span></label>
+      </div>
+
+      <h3 class="sub">对应文档</h3>
+      <div class="docs">
+        <a class="doc" href="index.html#rn-getting-started" target="_blank" rel="noopener" title="来源：https://reactnative.dev/docs/getting-started">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React Native · 文档入口</span><span class="desc">组件、API、性能与调试章节都从这页展开</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#rn-architecture-overview" target="_blank" rel="noopener" title="来源：https://reactnative.dev/architecture/overview">
+          <span class="dot"></span>
+          <span class="body"><span class="name">RN · Architecture Overview</span><span class="desc">新架构的概念总览，偏库作者视角；官方标注该章节仍在补充</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#rn-new-architecture" target="_blank" rel="noopener" title="来源：https://reactnative.dev/architecture/landing-page">
+          <span class="dot"></span>
+          <span class="body"><span class="name">RN · About the New Architecture</span><span class="desc">为什么要换新架构、它解锁了哪些能力，答“新旧差异”最稳的一页</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#rn-performance" target="_blank" rel="noopener" title="来源：https://reactnative.dev/docs/performance">
+          <span class="dot"></span>
+          <span class="body"><span class="name">RN · Performance</span><span class="desc">官方性能清单，答“怎么优化”时按它的分类讲最稳</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#react-navigation-native-stack" target="_blank" rel="noopener" title="来源：https://reactnavigation.org/docs/native-stack-navigator/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React Navigation · Native Stack</span><span class="desc">原生栈导航参数与手势配置，混合栈话题的落点</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#rn-cn-site" target="_blank" rel="noopener" title="来源：https://reactnative.cn/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">React Native 中文社区文档</span><span class="desc">非官方翻译站，中文读起来快，细节以英文站为准</span></span>
+          <span class="go">读</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 05 HarmonyOS ============ -->
+    <section id="harmony">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2>HarmonyOS</h2>
+        <span class="cnt">9 项</span>
+      </div>
+      <p class="sec-note">简历写了就要能接住基础问答。<b>别装精通</b>，最稳的答法是讲“从 TS 迁移过来的视角差异”，这比背 API 可信得多。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>ArkTS 定位</b>：TS 的受限版本，为换运行时性能砍掉动态特性——禁 any / unknown、不支持结构化类型、对象字面量须显式标类型、标准库被限定（__proto__、Reflect、Proxy 多数接口）</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>声明式 UI</b>：@Component + build()，V1 装饰器 @State / @Prop / @Link / @Provide / @Consume，嵌套对象用 @Observed + @ObjectLink</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>状态管理 V2</b>：@ComponentV2 + @Local / @Param / @Event / @Monitor，深度观测靠 @ObservedV2 + @Trace；官方建议新应用直接用 V2</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>V1 vs V2 的差异</b>：V1 靠代理只能观测第一层、易冗余更新；V2 数据本身可观测、支持属性级更新，两者混用有限制</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Stage 模型</b>：UIAbility 生命周期、WindowStage 与页面加载、和 FA 模型的区别</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>包结构</b>：HAP / HAR / HSP 的分工与复用边界</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>路由</b>：Navigation 组件式路由 vs router 的差异，页面栈与参数传递</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>能力接入</b>：网络请求（http）、本地存储（Preferences / 关系型数据库）、权限声明</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>工程工具</b>：DevEco Studio、hvigor 构建、签名配置与上架流程</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>迁移视角</b>：RN 组件到 ArkUI 组件的映射、生命周期对应、状态管理的思维转换</span></label>
+      </div>
+
+      <h3 class="sub">对应文档</h3>
+      <div class="docs">
+        <a class="doc" href="index.html#arkts-get-started" target="_blank" rel="noopener" title="来源：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-get-started">
+          <span class="dot"></span>
+          <span class="body"><span class="name">ArkTS 语言 · 初识</span><span class="desc">官方指南里的语言总入口，左侧目录含类型、泛型、并发等章节</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#ts-to-arkts-rules" target="_blank" rel="noopener" title="来源：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/typescript-to-arkts-migration-guide">
+          <span class="dot"></span>
+          <span class="body"><span class="name">从 TypeScript 到 ArkTS 的适配规则</span><span class="desc">限制清单原文，答“和 TS 有什么不同”直接照这个讲</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#arkui-overview" target="_blank" rel="noopener" title="来源：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkui-overview">
+          <span class="dot"></span>
+          <span class="body"><span class="name">ArkUI 简介</span><span class="desc">声明式 UI 框架总览，组件与布局体系由此展开</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#app-model-overview" target="_blank" rel="noopener" title="来源：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/stage-model-development-overview">
+          <span class="dot"></span>
+          <span class="body"><span class="name">应用模型概述</span><span class="desc">Stage 模型、UIAbility、窗口与生命周期的官方叙述</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#state-management-overview" target="_blank" rel="noopener" title="来源：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-state-management-overview">
+          <span class="dot"></span>
+          <span class="body"><span class="name">状态管理概述</span><span class="desc">V1 / V2 装饰器总览与能力对比表，含混用与迁移指引（2026-09 更新）</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#first-harmony-app" target="_blank" rel="noopener" title="来源：https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/start-with-ets-stage">
+          <span class="dot"></span>
+          <span class="body"><span class="name">构建第一个 HarmonyOS 应用</span><span class="desc">一天能跑通的最小路径，用来把概念落地成手感</span></span>
+          <span class="go">读</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 06 工程化 ============ -->
+    <section id="eng">
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <h2>工程化</h2>
+        <span class="cnt">14 项</span>
+      </div>
+      <p class="sec-note">这一块的价值不在“会用工具”，而在<b>能讲清某个卡点是怎么被机制挡住的</b>。你有真实项目，别只报工具名。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>Vite 开发态</b>：原生 ESM 按需编译 + 依赖预构建，为什么启动快</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Vite 生产态</b>：交给打包器（Rollup / Rolldown）做 tree-shaking 与分块，dev 与 build 产物不一致带来的坑</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>HMR</b>：模块图 + WebSocket 推送，import.meta.hot 的接受与冒泡，边界在哪一层终止</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Astro 模型</b>：默认零 JS、群岛架构按需水合、SSG 与 SSR 混用、内容集合（Content Collections）</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Tailwind</b>：扫描模板生成原子类，@theme 定义主题变量并同时生成为 CSS 变量；:root 留给不产生工具类的变量</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>Monorepo</b>：workspaces 的提升与隔离、包边界怎么划、内部依赖用源码还是产物、构建顺序</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>版本与发布</b>：独立版本 vs 统一版本、changesets 流程、发布前打 tag 的意义</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>设计令牌治理</b>：令牌 → CSS 变量 → 组件的三层，契约校验 + CI 卡点 + 视觉回归怎么串成闭环</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>CI 流水线</b>：workflow / job / step 的粒度、缓存命中、matrix 并行、最小权限与密钥管理</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>质量门禁</b>：ESLint flat config、Prettier 与 lint 的分工、lint-staged + husky、commit 规范</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>测试分层</b>：Vitest 单测与覆盖率口径、组件测试、Playwright E2E 的稳定性（等待策略与隔离）</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>视觉回归</b>：截图对比的阈值与噪声处理，字体与抗锯齿导致的误报怎么压</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>性能指标</b>：Core Web Vitals 三个指标的成因与优化手段，LCP 与 INP 最容易出问题的环节</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>可观测</b>：错误上报与 sourcemap 还原、埋点设计、灰度与回滚</span></label>
+      </div>
+
+      <h3 class="sub">对应文档</h3>
+      <div class="docs">
+        <a class="doc" href="index.html#vite-guide" target="_blank" rel="noopener" title="来源：https://cn.vite.dev/guide/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Vite 中文文档</span><span class="desc">指南篇讲依赖预构建与 HMR，配置篇讲插件与构建</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#astro-docs" target="_blank" rel="noopener" title="来源：https://docs.astro.build/zh-cn/getting-started/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Astro 中文文档</span><span class="desc">入门、核心概念（群岛/渲染模式）、集成，都在左侧导航</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#tailwind-theme" target="_blank" rel="noopener" title="来源：https://tailwindcss.com/docs/theme">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Tailwind · Theme variables</span><span class="desc">设计令牌即主题变量，用 @theme 定义，同时会生成为同名 CSS 变量（英文）</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#yarn-workspaces" target="_blank" rel="noopener" title="来源：https://yarnpkg.com/features/workspaces">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Yarn Workspaces</span><span class="desc">Monorepo 的一手定义：安装、链接、跨包引用</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#github-actions" target="_blank" rel="noopener" title="来源：https://docs.github.com/zh/actions">
+          <span class="dot"></span>
+          <span class="body"><span class="name">GitHub Actions 中文文档</span><span class="desc">工作流语法、缓存、密钥与安全实践</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#vitest-guide" target="_blank" rel="noopener" title="来源：https://cn.vitest.dev/guide/">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Vitest 中文文档</span><span class="desc">与 Jest 的差异、覆盖率、mock 与 CI 集成</span></span>
+          <span class="go">读</span>
+        </a>
+        <a class="doc" href="index.html#playwright-intro" target="_blank" rel="noopener" title="来源：https://playwright.dev/docs/intro">
+          <span class="dot"></span>
+          <span class="body"><span class="name">Playwright 文档</span><span class="desc">官方中文站暂时不可用，英文站结构清晰，E2E 与截图对比都在此</span></span>
+          <span class="go">读</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 07 项目 ============ -->
+    <section id="project">
+      <div class="sec-head">
+        <span class="sec-no">07</span>
+        <h2>项目题库</h2>
+        <span class="cnt">12 问</span>
+      </div>
+      <p class="sec-note">每题都要能用四段答完：<b>背景与约束 → 方案与备选 → 取舍理由 → 结果与复盘</b>。没有数字的项目描述，在二面等于没做。</p>
+
+      <h3 class="sub">盐言故事 App · React Native</h3>
+      <div class="qa">
+        <label class="q"><input type="checkbox"><span class="num">Q1</span><span class="t"><b>七类内容收敛成一套卡片</b>：抽象层级怎么分，TS 泛型在数据契约里起什么作用</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q2</span><span class="t"><b>JSBridge 通信</b>：调用链完整走一遍，失败与超时怎么兜</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q3</span><span class="t"><b>混合栈衔接</b>：RN 页与原生页互跳时，栈、手势、滚动位置、页面状态各自怎么保</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q4</span><span class="t"><b>长列表性能</b>：具体卡在哪、用什么指标衡量、优化前后数字</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q5</span><span class="t"><b>最难的一个 bug</b>：现象、排查路径、根因、怎么防止复发</span></label>
+      </div>
+
+      <h3 class="sub">meark.cn 站群 · 全栈与工程化</h3>
+      <div class="qa">
+        <label class="q"><input type="checkbox"><span class="num">Q6</span><span class="t"><b>四端同仓</b>：包怎么划、边界靠什么约束、为什么要共享而不是复制</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q7</span><span class="t"><b>设计令牌 + 契约校验</b>：一条样式改动从令牌到上线的完整链路，CI 在哪一步拦住违规</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q8</span><span class="t"><b>Markdown 预渲染入库</b>：为什么不请求时渲染，缓存失效与内容更新怎么处理</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q9</span><span class="t"><b>安全</b>：XSS 防护链路（sanitize + 白名单）、外链与图片的来源控制</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q10</span><span class="t"><b>视觉回归</b>：30 项校验怎么组织、误报怎么阈值化、多久跑一次</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q11</span><span class="t"><b>AI 协作</b>：契约文档怎么约束生成结果，你怎么审 AI 的产出</span></label>
+        <label class="q"><input type="checkbox"><span class="num">Q12</span><span class="t"><b>如果重做一次</b>：哪一处设计会改，为什么当时没这么选</span></label>
+      </div>
+
+      <div class="callout">
+        <span><b>反向准备一句：</b>每个项目都准备一个“我搞错了的事”。承认失误并说清修正过程，比全程完美更能证明你真做过。</span>
+      </div>
+    </section>
+
+    <!-- ============ 08 HR ============ -->
+    <section id="hr">
+      <div class="sec-head">
+        <span class="sec-no">08</span>
+        <h2>HR 面与反问</h2>
+        <span class="cnt">7 项</span>
+      </div>
+      <p class="sec-note">这一段的问题都很好猜，难在<b>答案之间要互相自洽</b>——离职原因、职业规划、期望方向三件事对不上，最容易被追问。</p>
+
+      <div class="items">
+        <label class="item"><input type="checkbox"><span class="txt"><b>自我介绍</b>：3 分钟版和 1 分钟版各备一份，结构是“经历 → 能力 → 代表作 → 想做什么”</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>离职原因</b>：讲方向与成长，不评价前东家，别把自己说成受害者</span><em class="pin">高频</em></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>职业规划</b>：1–2 年深耕跨端与工程化，中长期往架构或技术负责人的方向走</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>优缺点</b>：优点贴岗位（抽象复用、工程治理），缺点选真实且在改的（鸿蒙还在补）</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>薪资</b>：给区间且说明构成，先问清岗位职级与薪资结构再报数</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>反问（技术面）</b>：团队技术栈与演进方向、这个岗位半年内最重要的交付、代码评审与质量流程</span></label>
+        <label class="item"><input type="checkbox"><span class="txt"><b>反问（HR 面）</b>：团队规模与汇报关系、晋升与考核节奏、这个岗位为什么开放</span></label>
+      </div>
+
+      <div class="callout">
+        <span><b>别问的：</b>加班多不多、能不能远程、年终奖几个月。这些等 offer 阶段再谈，二面前问会直接影响评价。</span>
+      </div>
+    </section>
+
+    <div class="empty" id="empty">没有匹配的条目，换个关键词试试。</div>
+
+    <footer>
+      <span>每条文档点开就是本地全文，阅读器里写明了编码，不会出现乱码；原始地址在文章头部可查。</span>
+      <span>正文抓取时间 2026-12-10，已去掉导航与广告，代码块保留原文；图片未下载。</span>
+      <span>进度勾选保存在本机 localStorage，清除站点数据会一并清空。</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var KEY = 'fe-interview-review-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input, .q input'));
+  var progText = document.getElementById('prog-text');
+  var progBar = document.getElementById('prog-bar');
+
+  /* 给每个条目分配稳定 id：区块 + 类型 + 序号 */
+  boxes.forEach(function(box){
+    var sec = box.closest('section');
+    var secId = sec ? sec.id : 'x';
+    var kind = box.closest('.q') ? 'q' : 'k';
+    var scope = box.closest('.q') || sec;
+    var list = Array.prototype.slice.call(scope.querySelectorAll('input[type=checkbox]'));
+    var idx = list.indexOf(box);
+    box.dataset.id = secId + '-' + kind + '-' + idx;
+  });
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+
+  function persist(){
+    var out = {};
+    boxes.forEach(function(b){ if(b.checked) out[b.dataset.id] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(out)); } catch(e){}
+  }
+  function updateProgress(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    progText.textContent = done + ' / ' + boxes.length;
+    progBar.style.width = boxes.length ? (done / boxes.length * 100).toFixed(1) + '%' : '0%';
+  }
+
+  boxes.forEach(function(b){
+    if(saved[b.dataset.id]) b.checked = true;
+    b.addEventListener('change', function(){ persist(); updateProgress(); });
+  });
+  updateProgress();
+
+  /* 条目计数按实际内容生成，避免手写数字和内容对不上 */
+  Array.prototype.forEach.call(document.querySelectorAll('section'), function(sec){
+    var cnt = sec.querySelector('.cnt');
+    if(!cnt) return;
+    var qn = sec.querySelectorAll('.q').length;
+    var kn = sec.querySelectorAll('.item').length;
+    var sn = sec.querySelectorAll('.step').length;
+    if(qn) cnt.textContent = qn + ' 问';
+    else if(kn) cnt.textContent = kn + ' 项';
+    else if(sn) cnt.textContent = sn + ' 轮';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    persist(); updateProgress();
+  });
+
+  /* 搜索过滤 */
+  var input = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  function applyFilter(){
+    var kw = input.value.trim().toLowerCase();
+    var total = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.item, .q, .doc'), function(node){
+      var hit = !kw || node.textContent.toLowerCase().indexOf(kw) > -1;
+      node.style.display = hit ? '' : 'none';
+      if(hit) total++;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('section'), function(sec){
+      var visible = Array.prototype.some.call(sec.querySelectorAll('.item, .q, .doc'), function(n){
+        return n.style.display !== 'none';
+      });
+      sec.style.display = (visible || !kw) ? '' : 'none';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('h3.sub'), function(h){
+      var found = false, n = h.nextElementSibling;
+      while(n && n.tagName !== 'H3'){
+        if(n.style.display !== 'none'){ found = true; break; }
+        n = n.nextElementSibling;
+      }
+      h.style.display = (!kw || found) ? '' : 'none';
+    });
+    empty.style.display = (kw && total === 0) ? 'block' : 'none';
+  }
+  input.addEventListener('input', applyFilter);
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== input){
+      e.preventDefault(); input.focus();
+    }
+    if(e.key === 'Escape' && document.activeElement === input){
+      input.value = ''; applyFilter(); input.blur();
+    }
+  });
+
+  /* 滚动高亮 */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('on'); });
+        var a = map[en.target.id];
+        if(a) a.classList.add('on');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  Array.prototype.forEach.call(document.querySelectorAll('section'), function(s){ spy.observe(s); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn'); if(!btn) return;
+  function apply(t){
+    document.documentElement.setAttribute('data-theme', t);
+    btn.setAttribute('aria-pressed', t==='dark' ? 'true' : 'false');
+    btn.title = t==='dark' ? '切换到日间模式' : '切换到夜间模式';
+    try{ localStorage.setItem('doc-theme', t); }catch(e){}
+  }
+  apply(document.documentElement.getAttribute('data-theme') || 'light');
+  btn.addEventListener('click', function(){
+    apply(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
